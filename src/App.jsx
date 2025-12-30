@@ -2,11 +2,11 @@ import { useState, useEffect, useMemo } from 'react'
 import { Button } from './components/ui/button.jsx'
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card.jsx'
 import { Badge } from './components/ui/badge.jsx'
-import { Settings as SettingsIcon, History as HistoryIcon, CheckCircle, Undo2, Trash2, Edit3, Save, X, Upload, Download } from 'lucide-react'
+import { Settings as SettingsIcon, History as HistoryIcon, CheckCircle, Undo2, Trash2, Edit3, Save, X, Upload, Download, AlertTriangle, Eye } from 'lucide-react'
 import './App.css'
 
 // === Schema & Keys ===
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3; // Atualizado para nova versão
 const LS_KEYS = {
   history: 'insulin-history',
   prefs: 'insulin-prefs',
@@ -14,36 +14,70 @@ const LS_KEYS = {
   pinSession: 'insulin-pin-session',
 };
 
-// === Data model: points ===
+// === Mapeamento expandido de pontos (28 pontos em 4 regiões) ===
 const injectionPoints = {
   abdomen: {
     name: 'Abdômen',
     region: 'abdomen',
+    view: 'front',
+    absorptionSpeed: 'rápida',
     points: [
-      { id: 'abd_r1', name: 'Direito 1', side: 'right', position: { x: 45, y: 35 } },
-      { id: 'abd_r2', name: 'Direito 2', side: 'right', position: { x: 45, y: 45 } },
-      { id: 'abd_r3', name: 'Direito 3', side: 'right', position: { x: 45, y: 55 } },
-      { id: 'abd_l1', name: 'Esquerdo 1', side: 'left', position: { x: 55, y: 35 } },
-      { id: 'abd_l2', name: 'Esquerdo 2', side: 'left', position: { x: 55, y: 45 } },
-      { id: 'abd_l3', name: 'Esquerdo 3', side: 'left', position: { x: 55, y: 55 } },
+      // Quadrante superior direito
+      { id: 'abd_sd1', name: 'Superior Direito 1', side: 'right', position: { x: 42, y: 38 } },
+      { id: 'abd_sd2', name: 'Superior Direito 2', side: 'right', position: { x: 44, y: 42 } },
+      { id: 'abd_sd3', name: 'Superior Direito 3', side: 'right', position: { x: 42, y: 46 } },
+      // Quadrante superior esquerdo
+      { id: 'abd_se1', name: 'Superior Esquerdo 1', side: 'left', position: { x: 58, y: 38 } },
+      { id: 'abd_se2', name: 'Superior Esquerdo 2', side: 'left', position: { x: 56, y: 42 } },
+      { id: 'abd_se3', name: 'Superior Esquerdo 3', side: 'left', position: { x: 58, y: 46 } },
+      // Quadrante inferior direito
+      { id: 'abd_id1', name: 'Inferior Direito 1', side: 'right', position: { x: 42, y: 60 } },
+      { id: 'abd_id2', name: 'Inferior Direito 2', side: 'right', position: { x: 44, y: 64 } },
+      { id: 'abd_id3', name: 'Inferior Direito 3', side: 'right', position: { x: 42, y: 68 } },
+      // Quadrante inferior esquerdo
+      { id: 'abd_ie1', name: 'Inferior Esquerdo 1', side: 'left', position: { x: 58, y: 60 } },
+      { id: 'abd_ie2', name: 'Inferior Esquerdo 2', side: 'left', position: { x: 56, y: 64 } },
+      { id: 'abd_ie3', name: 'Inferior Esquerdo 3', side: 'left', position: { x: 58, y: 68 } },
     ],
   },
   thigh: {
     name: 'Coxa',
     region: 'thigh',
+    view: 'front',
+    absorptionSpeed: 'média',
     points: [
-      { id: 'th_r1', name: 'Direito 1', side: 'right', position: { x: 45, y: 75 } },
-      { id: 'th_r2', name: 'Direito 2', side: 'right', position: { x: 45, y: 85 } },
-      { id: 'th_l1', name: 'Esquerdo 1', side: 'left', position: { x: 55, y: 75 } },
-      { id: 'th_l2', name: 'Esquerdo 2', side: 'left', position: { x: 55, y: 85 } },
+      { id: 'th_rd1', name: 'Direito Anterior 1', side: 'right', position: { x: 45, y: 80 } },
+      { id: 'th_rd2', name: 'Direito Anterior 2', side: 'right', position: { x: 45, y: 88 } },
+      { id: 'th_rd3', name: 'Direito Anterior 3', side: 'right', position: { x: 45, y: 96 } },
+      { id: 'th_rdl', name: 'Direito Lateral', side: 'right', position: { x: 42, y: 88 } },
+      { id: 'th_le1', name: 'Esquerdo Anterior 1', side: 'left', position: { x: 55, y: 80 } },
+      { id: 'th_le2', name: 'Esquerdo Anterior 2', side: 'left', position: { x: 55, y: 88 } },
+      { id: 'th_le3', name: 'Esquerdo Anterior 3', side: 'left', position: { x: 55, y: 96 } },
+      { id: 'th_lel', name: 'Esquerdo Lateral', side: 'left', position: { x: 58, y: 88 } },
     ],
   },
   arm: {
     name: 'Braço',
     region: 'arm',
+    view: 'back',
+    absorptionSpeed: 'média-rápida',
     points: [
-      { id: 'arm_r1', name: 'Direito 1', side: 'right', position: { x: 35, y: 40 } },
-      { id: 'arm_l1', name: 'Esquerdo 1', side: 'left', position: { x: 65, y: 40 } },
+      { id: 'arm_rd1', name: 'Direito Superior', side: 'right', position: { x: 28, y: 36 } },
+      { id: 'arm_rd2', name: 'Direito Médio', side: 'right', position: { x: 28, y: 44 } },
+      { id: 'arm_le1', name: 'Esquerdo Superior', side: 'left', position: { x: 72, y: 36 } },
+      { id: 'arm_le2', name: 'Esquerdo Médio', side: 'left', position: { x: 72, y: 44 } },
+    ],
+  },
+  buttock: {
+    name: 'Glúteo',
+    region: 'buttock',
+    view: 'back',
+    absorptionSpeed: 'lenta',
+    points: [
+      { id: 'but_rd1', name: 'Direito Superior', side: 'right', position: { x: 42, y: 64 } },
+      { id: 'but_rd2', name: 'Direito Inferior', side: 'right', position: { x: 44, y: 72 } },
+      { id: 'but_le1', name: 'Esquerdo Superior', side: 'left', position: { x: 58, y: 64 } },
+      { id: 'but_le2', name: 'Esquerdo Inferior', side: 'left', position: { x: 56, y: 72 } },
     ],
   },
 };
@@ -54,10 +88,12 @@ const defaultPrefs = {
   alternateSide: true,
   alternateRegion: true,
   dailySlots: 2,
-  enabledRegions: { abdomen: true, thigh: true, arm: true },
-  language: 'pt', // 'pt' | 'en'
+  enabledRegions: { abdomen: true, thigh: true, arm: true, buttock: true },
+  language: 'pt',
   pinEnabled: false,
   pinCode: '',
+  minDistance: 3, // Nova preferência: distância mínima entre pontos
+  showZones: true, // Nova preferência: mostrar zonas de segurança
 };
 
 // === Utils ===
@@ -78,7 +114,7 @@ function dist(p1, p2) { const dx = p1.x - p2.x; const dy = p1.y - p2.y; return M
 const pointById = (() => {
   const map = new Map();
   Object.values(injectionPoints).forEach(area => {
-    area.points.forEach(pt => map.set(pt.id, { ...pt, region: area.region, areaName: area.name }));
+    area.points.forEach(pt => map.set(pt.id, { ...pt, region: area.region, areaName: area.name, view: area.view }));
   });
   return map;
 })();
@@ -95,6 +131,7 @@ function getPointStatus(pointId, history, prefs) {
 
 function suggestNextPoint(history, prefs) {
   const enabledRegions = prefs.enabledRegions || defaultPrefs.enabledRegions;
+  const minDistance = prefs.minDistance || 3;
   const usablePoints = Object.values(injectionPoints)
     .filter(a => enabledRegions[a.region])
     .flatMap(a => a.points);
@@ -109,13 +146,21 @@ function suggestNextPoint(history, prefs) {
 
   const scores = pool.map(({ pt, status }) => {
     let score = 0;
-    if (status === 'available') score += 50;
-    if (prefs.alternateSide && last) score += (pt.side !== last.side ? 20 : -10);
-    if (prefs.alternateRegion && last) score += (pt.region !== last.region ? 15 : -5);
-    if (last) { const d = dist(pt.position, last.position); score += Math.min(20, d); }
+    if (status === 'available') score += 100;
+    if (prefs.alternateSide && last) score += (pt.side !== last.side ? 30 : -15);
+    if (prefs.alternateRegion && last) score += (pt.region !== last.region ? 25 : -10);
+    if (last) { 
+      const d = dist(pt.position, last.position); 
+      score += Math.min(30, d * 3);
+      if (d < minDistance) score -= 50; // Penalizar pontos muito próximos
+    }
     const lookback = Date.now() - 30*dayMs;
     const count30 = history.filter(h => h.ts >= lookback && h.pointId === pt.id).length;
     score += (10 - Math.min(10, count30*2));
+    
+    // Bonus por alternar vista
+    if (last && pointById.get(pt.id).view !== last.view) score += 15;
+    
     return { pt, score };
   });
 
@@ -131,64 +176,109 @@ function fmtDate(ts, locale='pt-BR') {
   }
 }
 
-// === UI/UX: Silhueta de alta qualidade (mesmo viewBox para manter coordenadas) ===
-const Silhouette = () => (
-  <>
-    <defs>
-      <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#eef2f7" />
-        <stop offset="100%" stopColor="#dfe6ee" />
-      </linearGradient>
-      <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="blur" />
-        <feOffset dx="0" dy="0.6" result="offset" />
-        <feComponentTransfer><feFuncA type="linear" slope="0.35" /></feComponentTransfer>
-        <feMerge><feMergeNode in="offset" /><feMergeNode in="SourceGraphic" /></feMerge>
-      </filter>
-    </defs>
+// === Silhueta Melhorada ===
+const ImprovedSilhouette = ({ view, showZones }) => {
+  return (
+    <>
+      <defs>
+        <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f8f9fa" />
+          <stop offset="50%" stopColor="#e9ecef" />
+          <stop offset="100%" stopColor="#dee2e6" />
+        </linearGradient>
+        <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffd7ba" />
+          <stop offset="100%" stopColor="#ffcaa6" />
+        </linearGradient>
+        <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="blur" />
+          <feOffset dx="0" dy="0.6" result="offset" />
+          <feComponentTransfer><feFuncA type="linear" slope="0.3" /></feComponentTransfer>
+          <feMerge><feMergeNode in="offset" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
 
-    <g filter="url(#dropShadow)" stroke="#1f2937" strokeWidth="0.6" fill="url(#bodyFill)">
-      {/* cabeça */}
-      <circle cx="50" cy="16.5" r="8.5" />
+      <g filter="url(#dropShadow)">
+        {/* Cabeça */}
+        <ellipse cx="50" cy="12" rx="7" ry="8.5" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
+        
+        {/* Pescoço */}
+        <path d="M 45 19 Q 45 22 45 24 L 55 24 Q 55 22 55 19" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
-      {/* tronco e membros superiores/ inferiores simplificados, mas suaves */}
-      <path d="
-          M30,30
-          Q36,24 42,27
-          H58
-          Q64,24 70,30
-          C73,33 74.5,36.5 74.5,42
-          Q74.5,49 68.8,52.5
-          L68.8,73.5
-          Q68.8,82 72.2,88
-          L72.2,104
-          H27.8
-          L27.8,88
-          Q31.2,82 31.2,73.5
-          L31.2,52.5
-          Q25.5,49 25.5,42
-          C25.5,36.5 27,33 30,30
-          Z
-        " />
-    </g>
-  </>
-);
+        {/* Corpo */}
+        <path d="
+          M 45 24
+          L 38 26 Q 35 27 33 30 L 33 38 Q 33 42 35 44 L 35 54 Q 36 58 38 62
+          L 40 70 Q 40 74 40 78 L 40 95 Q 40 98 42 100 L 42 135 L 47 135
+          L 47 100 Q 47 95 48 90 L 48 78 Q 48 74 48 70 L 48 62 Q 48 58 48 54
+          L 52 54 Q 52 58 52 62 L 52 70 Q 52 74 52 78 L 52 90 Q 53 95 53 100
+          L 53 135 L 58 135 L 58 100 Q 60 98 60 95 L 60 78 Q 60 74 60 70
+          L 62 62 Q 64 58 65 54 L 65 44 Q 67 42 67 38 L 67 30 Q 65 27 62 26
+          L 55 24 Z
+        " stroke="#2c3e50" strokeWidth="0.6" fill="url(#bodyFill)" />
+
+        {/* Braços */}
+        <path d="M 33 30 L 28 32 Q 26 33 25 36 L 25 48 Q 25 52 26 54 L 28 54 Q 29 52 30 48 L 32 36 Q 33 33 33 30 Z" 
+          stroke="#2c3e50" strokeWidth="0.6" fill="url(#bodyFill)" />
+        <path d="M 67 30 L 72 32 Q 74 33 75 36 L 75 48 Q 75 52 74 54 L 72 54 Q 71 52 70 48 L 68 36 Q 67 33 67 30 Z" 
+          stroke="#2c3e50" strokeWidth="0.6" fill="url(#bodyFill)" />
+
+        {/* Referências anatômicas */}
+        {view === 'front' && (
+          <g opacity="0.6">
+            {/* Umbigo */}
+            <circle cx="50" cy="54" r="2.5" fill="#6c757d" opacity="0.3" />
+            <text x="50" y="56" fontSize="2" textAnchor="middle" fill="#495057">⊕</text>
+            
+            {/* Joelhos */}
+            <circle cx="45" cy="110" r="1.5" fill="none" stroke="#6c757d" strokeWidth="0.4" />
+            <circle cx="55" cy="110" r="1.5" fill="none" stroke="#6c757d" strokeWidth="0.4" />
+          </g>
+        )}
+
+        {/* Zonas de segurança (se habilitado) */}
+        {showZones && view === 'front' && (
+          <g opacity="0.3">
+            {/* Abdômen - zona segura */}
+            <ellipse cx="50" cy="44" rx="10" ry="8" fill="#d4edda" />
+            <ellipse cx="50" cy="62" rx="9" ry="6" fill="#d4edda" />
+            {/* Zona proibida periumbilical */}
+            <circle cx="50" cy="54" r="3.5" fill="#f8d7da" />
+            {/* Coxas - zona segura */}
+            <ellipse cx="45" cy="85" rx="4" ry="12" fill="#d4edda" />
+            <ellipse cx="55" cy="85" rx="4" ry="12" fill="#d4edda" />
+          </g>
+        )}
+
+        {showZones && view === 'back' && (
+          <g opacity="0.3">
+            {/* Braços posteriores - zona ideal */}
+            <ellipse cx="28" cy="40" rx="3" ry="7" fill="#d4edda" />
+            <ellipse cx="72" cy="40" rx="3" ry="7" fill="#d4edda" />
+            {/* Glúteos - zona segura */}
+            <ellipse cx="44" cy="68" rx="5" ry="8" fill="#d4edda" />
+            <ellipse cx="56" cy="68" rx="5" ry="8" fill="#d4edda" />
+            {/* Zona central - evitar */}
+            <rect x="48" y="62" width="4" height="14" fill="#f8d7da" />
+          </g>
+        )}
+      </g>
+    </>
+  );
+};
 
 export default function App() {
-  // boot & migrate
   useEffect(() => {
     if (!localStorage.getItem(LS_KEYS.schema)) localStorage.setItem(LS_KEYS.schema, String(SCHEMA_VERSION));
     migrateIfNeeded();
   }, []);
 
-  // Prefs
   const [prefs, setPrefs] = useState(() => ({
     ...defaultPrefs,
     ...loadJSON(LS_KEYS.prefs, {}),
   }));
   useEffect(() => saveJSON(LS_KEYS.prefs, prefs), [prefs]);
 
-  // History
   const [history, setHistory] = useState(() => {
     const raw = loadJSON(LS_KEYS.history, []);
     return Array.isArray(raw)
@@ -197,25 +287,34 @@ export default function App() {
   });
   useEffect(() => saveJSON(LS_KEYS.history, history), [history]);
 
-  const [view, setView] = useState('main'); // 'main' | 'history' | 'settings'
+  const [view, setView] = useState('main');
+  const [bodyView, setBodyView] = useState('front'); // Nova state para vista do corpo
   const [manualSelection, setManualSelection] = useState(null);
   const [lastAction, setLastAction] = useState(null);
-  const [pinInput, setPinInput] = useState('');
-  const [pinOk, setPinOk] = useState(false);
-
-  useEffect(() => {
-    if (prefs.pinEnabled) {
-      const flag = sessionStorage.getItem(LS_KEYS.pinSession);
-      if (flag === 'ok') setPinOk(true);
-    } else {
-      setPinOk(true);
-    }
-  }, [prefs.pinEnabled]);
+  const [editId, setEditId] = useState(null);
+  const [editNote, setEditNote] = useState('');
 
   const suggestedPoint = useMemo(() => {
     if (manualSelection) return manualSelection;
     return suggestNextPoint(history, prefs);
   }, [history, prefs, manualSelection]);
+
+  // Identificar pontos com uso excessivo
+  const overusedPoints = useMemo(() => {
+    const thirtyDaysAgo = Date.now() - 30 * dayMs;
+    const recentHistory = history.filter(h => h.ts >= thirtyDaysAgo);
+    const usageCount = {};
+    recentHistory.forEach(entry => {
+      usageCount[entry.pointId] = (usageCount[entry.pointId] || 0) + 1;
+    });
+    const overused = [];
+    Object.entries(usageCount).forEach(([pointId, count]) => {
+      if (count >= 5) {
+        overused.push({ pointId, count });
+      }
+    });
+    return overused;
+  }, [history]);
 
   function recordInjection(point) {
     if (!point) return;
@@ -277,14 +376,6 @@ export default function App() {
     reader.readAsText(file);
   }
 
-  function clearSessionPin() {
-    sessionStorage.removeItem(LS_KEYS.pinSession);
-    setPinOk(false);
-  }
-
-  const locale = prefs.language === 'en' ? 'en-US' : 'pt-BR';
-
-  // Métricas
   const metrics = useMemo(() => {
     const nowTs = Date.now();
     const mk = (days) => {
@@ -306,63 +397,104 @@ export default function App() {
     if (status === 'recent') return 'fill-yellow-400/80';
     return 'fill-red-500/70';
   }
+  
   function onCircleClick(pt) { setManualSelection(prev => prev?.id === pt.id ? null : pt); }
+
+  // Filtrar pontos pela vista atual
+  const visiblePoints = useMemo(() => {
+    return Object.values(injectionPoints)
+      .filter(a => prefs.enabledRegions[a.region] && a.view === bodyView)
+      .flatMap(a => a.points);
+  }, [prefs.enabledRegions, bodyView]);
 
   return (
     <div className="container mx-auto max-w-4xl p-4 space-y-4">
       {view === 'main' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold">InsulinRotate</h1>
+            <h1 className="text-xl font-bold">InsulinRotate Pro</h1>
             <div className="flex gap-2">
-              <Button variant="outline" onClick={() => setView('history')} aria-label="Histórico">
+              <Button variant="outline" onClick={() => setView('history')}>
                 <HistoryIcon className="w-4 h-4 mr-2" /> Histórico
               </Button>
-              <Button variant="outline" onClick={() => setView('settings')} aria-label="Configurações">
+              <Button variant="outline" onClick={() => setView('settings')}>
                 <SettingsIcon className="w-4 h-4 mr-2" /> Configurações
               </Button>
             </div>
           </div>
+
+          {/* Alerta de pontos com uso excessivo */}
+          {overusedPoints.length > 0 && (
+            <Card className="border-yellow-400 bg-yellow-50">
+              <CardContent className="pt-4">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-yellow-900">Atenção: Risco de Lipodistrofia</p>
+                    <p className="text-sm text-yellow-800 mt-1">
+                      {overusedPoints.length} ponto(s) foram usados mais de 5 vezes nos últimos 30 dias. 
+                      Considere evitar essas áreas temporariamente.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           <Card>
             <CardHeader>
               <CardTitle>Próximo ponto sugerido</CardTitle>
             </CardHeader>
             <CardContent>
+              {/* Controle de vista */}
+              <div className="flex gap-2 justify-center mb-4">
+                <Button
+                  variant={bodyView === 'front' ? 'default' : 'outline'}
+                  onClick={() => setBodyView('front')}
+                  size="sm"
+                >
+                  <Eye className="w-4 h-4 mr-2" /> Vista Frontal
+                </Button>
+                <Button
+                  variant={bodyView === 'back' ? 'default' : 'outline'}
+                  onClick={() => setBodyView('back')}
+                  size="sm"
+                >
+                  <Eye className="w-4 h-4 mr-2" /> Vista Posterior
+                </Button>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex items-center justify-center">
                   <svg
-                    viewBox="0 0 100 120"
+                    viewBox="0 0 100 140"
                     className="w-full h-full"
-                    style={{ maxWidth: '360px', margin: '0 auto' }}
+                    style={{ maxWidth: '400px', margin: '0 auto' }}
                     role="img"
                     aria-label="Mapa do corpo para seleção de pontos de aplicação"
                     shapeRendering="geometricPrecision"
                   >
-                    <Silhouette />
-                    {Object.values(injectionPoints)
-                      .filter(a => prefs.enabledRegions[a.region])
-                      .flatMap(area => area.points)
-                      .map(pt => {
-                        const status = getPointStatus(pt.id, history, prefs);
-                        const isSelected = (manualSelection?.id || suggestedPoint?.id) === pt.id;
-                        const label = `${pointById.get(pt.id).areaName} - ${pt.name} - ${status}`;
-                        return (
-                          <circle
-                            key={pt.id}
-                            cx={pt.position.x}
-                            cy={pt.position.y}
-                            r={isSelected ? "3.2" : "2.5"}
-                            className={`${getStatusColor(status)} ${isSelected ? 'animate-pulse' : ''}`}
-                            stroke={isSelected ? "#ffffff" : "#111827"}
-                            strokeWidth={isSelected ? "1.2" : "0.6"}
-                            vectorEffect="non-scaling-stroke"
-                            role="button"
-                            aria-label={label}
-                            onClick={() => onCircleClick(pointById.get(pt.id))}
-                          />
-                        )
-                      })}
+                    <ImprovedSilhouette view={bodyView} showZones={prefs.showZones} />
+                    {visiblePoints.map(pt => {
+                      const status = getPointStatus(pt.id, history, prefs);
+                      const isSelected = (manualSelection?.id || suggestedPoint?.id) === pt.id;
+                      const label = `${pointById.get(pt.id).areaName} - ${pt.name} - ${status}`;
+                      return (
+                        <circle
+                          key={pt.id}
+                          cx={pt.position.x}
+                          cy={pt.position.y}
+                          r={isSelected ? "3.2" : "2.5"}
+                          className={`${getStatusColor(status)} ${isSelected ? 'animate-pulse' : ''}`}
+                          stroke={isSelected ? "#ffffff" : "#111827"}
+                          strokeWidth={isSelected ? "1.2" : "0.6"}
+                          vectorEffect="non-scaling-stroke"
+                          role="button"
+                          aria-label={label}
+                          onClick={() => onCircleClick(pointById.get(pt.id))}
+                        />
+                      )
+                    })}
                   </svg>
                 </div>
 
@@ -375,7 +507,8 @@ export default function App() {
                       <div className="text-lg font-semibold">
                         {pointById.get(suggestedPoint.id).areaName} · {suggestedPoint.name} ({suggestedPoint.side === 'left' ? 'Esquerdo' : 'Direito'})
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex gap-2 flex-wrap">
+                        <Badge variant="secondary">Vista: {pointById.get(suggestedPoint.id).view === 'front' ? 'Frontal' : 'Posterior'}</Badge>
                         <Badge variant="secondary">Alternância lado: {prefs.alternateSide ? 'On' : 'Off'}</Badge>
                         <Badge variant="secondary">Alternância região: {prefs.alternateRegion ? 'On' : 'Off'}</Badge>
                         <Badge variant="secondary">Cooldown: {prefs.cooldownDays}d</Badge>
@@ -392,15 +525,31 @@ export default function App() {
                       </div>
                     </>
                   ) : (
-                    <div className="text-sm text-gray-500">Nenhum ponto disponível (verifique preferências/áreas ativas).</div>
+                    <div className="text-sm text-gray-500">Nenhum ponto disponível na vista atual. Tente alternar para vista {bodyView === 'front' ? 'posterior' : 'frontal'}.</div>
                   )}
 
                   <div className="pt-4">
                     <div className="text-sm font-medium mb-2">Legenda</div>
                     <div className="flex gap-3 text-sm items-center flex-wrap">
-                      <span className="inline-flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-green-500/70 inline-block border border-gray-800"></span> Disponível</span>
-                      <span className="inline-flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-400/80 inline-block border border-gray-800"></span> Recente</span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="w-3 h-3 rounded-full bg-green-500/70 inline-block border border-gray-800"></span> Disponível
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="w-3 h-3 rounded-full bg-yellow-400/80 inline-block border border-gray-800"></span> Recente
+                      </span>
                     </div>
+                    {prefs.showZones && (
+                      <div className="mt-3 text-xs text-gray-600 space-y-1">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-green-200 border border-green-400"></div>
+                          <span>Zona recomendada</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-red-100 border border-red-400"></div>
+                          <span>Zona a evitar</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -439,59 +588,58 @@ export default function App() {
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">Histórico</h2>
             <div className="flex gap-2">
-              <label className="inline-flex items-center gap-2 text-sm">
+              <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
                 <Upload className="w-4 h-4" />
-                <input type="file" accept="application/json" onChange={e => e.target.files[0] && importHistoryFromFile(e.target.files[0])} />
+                <span className="hidden sm:inline">Importar</span>
+                <input type="file" accept="application/json" className="hidden" onChange={e => e.target.files[0] && importHistoryFromFile(e.target.files[0])} />
               </label>
-              <Button variant="outline" onClick={exportHistory}>
-                <Download className="w-4 h-4 mr-2" /> Exportar JSON
+              <Button variant="outline" size="sm" onClick={exportHistory}>
+                <Download className="w-4 h-4 mr-2" /> Exportar
               </Button>
-              {prefs.pinEnabled && <Button variant="outline" onClick={clearSessionPin}>Bloquear</Button>}
-              <Button variant="outline" onClick={() => setView('main')}>Voltar</Button>
+              <Button variant="outline" size="sm" onClick={() => setView('main')}>Voltar</Button>
             </div>
           </div>
           <Card>
             <CardContent>
               {history.length === 0 ? (
-                <div className="text-sm text-gray-500">Sem registros ainda.</div>
+                <div className="text-sm text-gray-500 py-4">Sem registros ainda.</div>
               ) : (
                 <div className="space-y-2">
                   {history.map(h => {
                     const pt = pointById.get(h.pointId);
                     return (
                       <div key={h.id} className="flex items-start justify-between gap-3 border-b pb-2">
-                        <div>
+                        <div className="flex-1">
                           <div className="font-medium">{pt?.areaName} · {pt?.name} ({h.side === 'left' ? 'Esquerdo' : 'Direito'})</div>
-                          <div className="text-xs text-gray-600">{fmtDate(h.ts, locale)}</div>
-                          {/* edição inline da observação */}
+                          <div className="text-xs text-gray-600">{fmtDate(h.ts, 'pt-BR')}</div>
                           {editId === h.id ? (
                             <textarea
-                              className="mt-2 w-full border rounded p-2"
+                              className="mt-2 w-full border rounded p-2 text-sm"
                               value={editNote}
                               onChange={e=>setEditNote(e.target.value)}
                               placeholder="Observações"
                             />
                           ) : (
-                            h.note ? <div className="text-sm mt-1">{h.note}</div> : null
+                            h.note ? <div className="text-sm mt-1 text-gray-700">{h.note}</div> : null
                           )}
                         </div>
                         <div className="flex gap-2">
                           {editId === h.id ? (
                             <>
                               <Button size="sm" onClick={() => { updateEntry(h.id, { note: editNote }); setEditId(null); }}>
-                                <Save className="w-4 h-4 mr-1" />Salvar
+                                <Save className="w-4 h-4" />
                               </Button>
                               <Button size="sm" variant="outline" onClick={() => setEditId(null)}>
-                                <X className="w-4 h-4 mr-1" />Cancelar
+                                <X className="w-4 h-4" />
                               </Button>
                             </>
                           ) : (
                             <>
                               <Button size="sm" variant="outline" onClick={() => { setEditId(h.id); setEditNote(h.note || ''); }}>
-                                <Edit3 className="w-4 h-4 mr-1" />Editar
+                                <Edit3 className="w-4 h-4" />
                               </Button>
                               <Button size="sm" variant="outline" onClick={() => deleteEntry(h.id)}>
-                                <Trash2 className="w-4 h-4 mr-1" />Excluir
+                                <Trash2 className="w-4 h-4" />
                               </Button>
                             </>
                           )}
@@ -527,72 +675,49 @@ export default function App() {
                     onChange={e => setPrefs({ ...prefs, cooldownDays: Math.max(1, Number(e.target.value||1)) })}
                   />
                 </div>
-                <div className="flex items-center gap-2 mt-6">
-                  <input id="altSide" type="checkbox" checked={prefs.alternateSide} onChange={e => setPrefs({ ...prefs, alternateSide: e.target.checked })} />
-                  <label htmlFor="altSide">Alternar lado automaticamente</label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input id="altRegion" type="checkbox" checked={prefs.alternateRegion} onChange={e => setPrefs({ ...prefs, alternateRegion: e.target.checked })} />
-                  <label htmlFor="altRegion">Alternar região automaticamente</label>
-                </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Aplicações por dia (slots)</label>
+                  <label className="block text-sm font-medium mb-1">Distância mínima entre pontos</label>
                   <input
                     type="number"
                     min="1"
-                    max="6"
+                    max="10"
                     className="w-full border rounded px-3 py-2"
-                    value={prefs.dailySlots}
-                    onChange={e => setPrefs({ ...prefs, dailySlots: Math.max(1, Number(e.target.value||1)) })}
+                    value={prefs.minDistance}
+                    onChange={e => setPrefs({ ...prefs, minDistance: Math.max(1, Number(e.target.value||3)) })}
                   />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1">Idioma</label>
-                  <select
-                    className="w-full border rounded px-3 py-2"
-                    value={prefs.language}
-                    onChange={e => setPrefs({ ...prefs, language: e.target.value })}
-                  >
-                    <option value="pt">Português (Brasil)</option>
-                    <option value="en">English</option>
-                  </select>
+                  <p className="text-xs text-gray-500 mt-1">Unidades SVG (recomendado: 3)</p>
                 </div>
               </div>
 
-              <div className="mt-2">
-                <div className="text-sm font-medium mb-1">Regiões ativas</div>
-                <div className="flex gap-4">
+              <div className="space-y-2">
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={prefs.alternateSide} onChange={e => setPrefs({ ...prefs, alternateSide: e.target.checked })} />
+                  <span className="text-sm">Alternar lado automaticamente</span>
+                </label>
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={prefs.alternateRegion} onChange={e => setPrefs({ ...prefs, alternateRegion: e.target.checked })} />
+                  <span className="text-sm">Alternar região automaticamente</span>
+                </label>
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={prefs.showZones} onChange={e => setPrefs({ ...prefs, showZones: e.target.checked })} />
+                  <span className="text-sm">Mostrar zonas de segurança</span>
+                </label>
+              </div>
+
+              <div className="mt-4">
+                <div className="text-sm font-medium mb-2">Regiões ativas</div>
+                <div className="grid grid-cols-2 gap-2">
                   {Object.values(injectionPoints).map(area => (
-                    <label key={area.region} className="inline-flex items-center gap-2">
+                    <label key={area.region} className="flex items-center gap-2">
                       <input
                         type="checkbox"
                         checked={prefs.enabledRegions[area.region]}
                         onChange={e => setPrefs({ ...prefs, enabledRegions: { ...prefs.enabledRegions, [area.region]: e.target.checked } })}
                       />
-                      {area.name}
+                      <span className="text-sm">{area.name}</span>
                     </label>
                   ))}
                 </div>
-              </div>
-
-              <div className="mt-4 border-t pt-4">
-                <div className="text-sm font-medium mb-1">Segurança (PIN do histórico)</div>
-                <label className="inline-flex items-center gap-2">
-                  <input type="checkbox" checked={prefs.pinEnabled} onChange={e => setPrefs({ ...prefs, pinEnabled: e.target.checked })} />
-                  Ativar PIN para ver histórico
-                </label>
-                {prefs.pinEnabled && (
-                  <div className="mt-2 flex gap-2">
-                    <input
-                      type="password"
-                      className="border rounded px-3 py-2"
-                      placeholder="Definir PIN"
-                      value={prefs.pinCode}
-                      onChange={e => setPrefs({ ...prefs, pinCode: e.target.value })}
-                    />
-                    <Button variant="outline" onClick={() => { sessionStorage.removeItem(LS_KEYS.pinSession); alert('PIN definido.'); }}>Salvar PIN</Button>
-                  </div>
-                )}
               </div>
             </CardContent>
           </Card>
