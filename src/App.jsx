@@ -23,21 +23,21 @@ const injectionPoints = {
     absorptionSpeed: 'rápida',
     points: [
       // Quadrante superior direito
-      { id: 'abd_sd1', name: 'Superior Direito 1', side: 'right', position: { x: 42, y: 38 } },
-      { id: 'abd_sd2', name: 'Superior Direito 2', side: 'right', position: { x: 44, y: 42 } },
-      { id: 'abd_sd3', name: 'Superior Direito 3', side: 'right', position: { x: 42, y: 46 } },
+      { id: 'abd_sd1', name: 'Superior Direito 1', side: 'right', position: { x: 41, y: 36 } },
+      { id: 'abd_sd2', name: 'Superior Direito 2', side: 'right', position: { x: 43, y: 42 } },
+      { id: 'abd_sd3', name: 'Superior Direito 3', side: 'right', position: { x: 41, y: 48 } },
       // Quadrante superior esquerdo
-      { id: 'abd_se1', name: 'Superior Esquerdo 1', side: 'left', position: { x: 58, y: 38 } },
-      { id: 'abd_se2', name: 'Superior Esquerdo 2', side: 'left', position: { x: 56, y: 42 } },
-      { id: 'abd_se3', name: 'Superior Esquerdo 3', side: 'left', position: { x: 58, y: 46 } },
+      { id: 'abd_se1', name: 'Superior Esquerdo 1', side: 'left', position: { x: 59, y: 36 } },
+      { id: 'abd_se2', name: 'Superior Esquerdo 2', side: 'left', position: { x: 57, y: 42 } },
+      { id: 'abd_se3', name: 'Superior Esquerdo 3', side: 'left', position: { x: 59, y: 48 } },
       // Quadrante inferior direito
-      { id: 'abd_id1', name: 'Inferior Direito 1', side: 'right', position: { x: 42, y: 60 } },
-      { id: 'abd_id2', name: 'Inferior Direito 2', side: 'right', position: { x: 44, y: 64 } },
-      { id: 'abd_id3', name: 'Inferior Direito 3', side: 'right', position: { x: 42, y: 68 } },
+      { id: 'abd_id1', name: 'Inferior Direito 1', side: 'right', position: { x: 41, y: 58 } },
+      { id: 'abd_id2', name: 'Inferior Direito 2', side: 'right', position: { x: 43, y: 64 } },
+      { id: 'abd_id3', name: 'Inferior Direito 3', side: 'right', position: { x: 41, y: 70 } },
       // Quadrante inferior esquerdo
-      { id: 'abd_ie1', name: 'Inferior Esquerdo 1', side: 'left', position: { x: 58, y: 60 } },
-      { id: 'abd_ie2', name: 'Inferior Esquerdo 2', side: 'left', position: { x: 56, y: 64 } },
-      { id: 'abd_ie3', name: 'Inferior Esquerdo 3', side: 'left', position: { x: 58, y: 68 } },
+      { id: 'abd_ie1', name: 'Inferior Esquerdo 1', side: 'left', position: { x: 59, y: 58 } },
+      { id: 'abd_ie2', name: 'Inferior Esquerdo 2', side: 'left', position: { x: 57, y: 64 } },
+      { id: 'abd_ie3', name: 'Inferior Esquerdo 3', side: 'left', position: { x: 59, y: 70 } },
     ],
   },
   thigh: {
@@ -397,6 +397,18 @@ export default function App() {
     if (status === 'recent') return 'fill-yellow-400/80';
     return 'fill-red-500/70';
   }
+
+  function getRegionColor(region, status) {
+    if (status === 'blocked' || status === 'recent') return getStatusColor(status);
+    // Cores por região quando disponível
+    const colors = {
+      abdomen: 'fill-emerald-500/70',
+      thigh: 'fill-blue-500/70',
+      arm: 'fill-orange-500/70',
+      buttock: 'fill-purple-500/70',
+    };
+    return colors[region] || 'fill-green-500/70';
+  }
   
   function onCircleClick(pt) { setManualSelection(prev => prev?.id === pt.id ? null : pt); }
 
@@ -484,10 +496,10 @@ export default function App() {
                           key={pt.id}
                           cx={pt.position.x}
                           cy={pt.position.y}
-                          r={isSelected ? "3.2" : "2.5"}
-                          className={`${getStatusColor(status)} ${isSelected ? 'animate-pulse' : ''}`}
+                          r={isSelected ? "2" : "1.5"}
+                          className={`${getRegionColor(pointById.get(pt.id).region, status)} ${isSelected ? 'animate-pulse' : ''}`}
                           stroke={isSelected ? "#ffffff" : "#111827"}
-                          strokeWidth={isSelected ? "1.2" : "0.6"}
+                          strokeWidth={isSelected ? "0.8" : "0.4"}
                           vectorEffect="non-scaling-stroke"
                           role="button"
                           aria-label={label}
