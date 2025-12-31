@@ -23,21 +23,21 @@ const injectionPoints = {
     absorptionSpeed: 'rápida',
     points: [
       // Quadrante superior direito
-      { id: 'abd_sd1', name: 'Superior Direito 1', side: 'right', position: { x: 41, y: 36 } },
-      { id: 'abd_sd2', name: 'Superior Direito 2', side: 'right', position: { x: 43, y: 42 } },
-      { id: 'abd_sd3', name: 'Superior Direito 3', side: 'right', position: { x: 41, y: 48 } },
+      { id: 'abd_sd1', name: 'Superior Direito 1', side: 'right', position: { x: 40, y: 38 } },
+      { id: 'abd_sd2', name: 'Superior Direito 2', side: 'right', position: { x: 42, y: 44 } },
+      { id: 'abd_sd3', name: 'Superior Direito 3', side: 'right', position: { x: 40, y: 50 } },
       // Quadrante superior esquerdo
-      { id: 'abd_se1', name: 'Superior Esquerdo 1', side: 'left', position: { x: 59, y: 36 } },
-      { id: 'abd_se2', name: 'Superior Esquerdo 2', side: 'left', position: { x: 57, y: 42 } },
-      { id: 'abd_se3', name: 'Superior Esquerdo 3', side: 'left', position: { x: 59, y: 48 } },
+      { id: 'abd_se1', name: 'Superior Esquerdo 1', side: 'left', position: { x: 60, y: 38 } },
+      { id: 'abd_se2', name: 'Superior Esquerdo 2', side: 'left', position: { x: 58, y: 44 } },
+      { id: 'abd_se3', name: 'Superior Esquerdo 3', side: 'left', position: { x: 60, y: 50 } },
       // Quadrante inferior direito
-      { id: 'abd_id1', name: 'Inferior Direito 1', side: 'right', position: { x: 41, y: 58 } },
-      { id: 'abd_id2', name: 'Inferior Direito 2', side: 'right', position: { x: 43, y: 64 } },
-      { id: 'abd_id3', name: 'Inferior Direito 3', side: 'right', position: { x: 41, y: 70 } },
+      { id: 'abd_id1', name: 'Inferior Direito 1', side: 'right', position: { x: 40, y: 60 } },
+      { id: 'abd_id2', name: 'Inferior Direito 2', side: 'right', position: { x: 42, y: 64 } },
+      { id: 'abd_id3', name: 'Inferior Direito 3', side: 'right', position: { x: 40, y: 68 } },
       // Quadrante inferior esquerdo
-      { id: 'abd_ie1', name: 'Inferior Esquerdo 1', side: 'left', position: { x: 59, y: 58 } },
-      { id: 'abd_ie2', name: 'Inferior Esquerdo 2', side: 'left', position: { x: 57, y: 64 } },
-      { id: 'abd_ie3', name: 'Inferior Esquerdo 3', side: 'left', position: { x: 59, y: 70 } },
+      { id: 'abd_ie1', name: 'Inferior Esquerdo 1', side: 'left', position: { x: 60, y: 60 } },
+      { id: 'abd_ie2', name: 'Inferior Esquerdo 2', side: 'left', position: { x: 58, y: 64 } },
+      { id: 'abd_ie3', name: 'Inferior Esquerdo 3', side: 'left', position: { x: 60, y: 68 } },
     ],
   },
   thigh: {
@@ -46,14 +46,14 @@ const injectionPoints = {
     view: 'front',
     absorptionSpeed: 'média',
     points: [
-      { id: 'th_rd1', name: 'Direito Anterior 1', side: 'right', position: { x: 45, y: 80 } },
-      { id: 'th_rd2', name: 'Direito Anterior 2', side: 'right', position: { x: 45, y: 88 } },
-      { id: 'th_rd3', name: 'Direito Anterior 3', side: 'right', position: { x: 45, y: 96 } },
-      { id: 'th_rdl', name: 'Direito Lateral', side: 'right', position: { x: 42, y: 88 } },
-      { id: 'th_le1', name: 'Esquerdo Anterior 1', side: 'left', position: { x: 55, y: 80 } },
-      { id: 'th_le2', name: 'Esquerdo Anterior 2', side: 'left', position: { x: 55, y: 88 } },
-      { id: 'th_le3', name: 'Esquerdo Anterior 3', side: 'left', position: { x: 55, y: 96 } },
-      { id: 'th_lel', name: 'Esquerdo Lateral', side: 'left', position: { x: 58, y: 88 } },
+      { id: 'th_rd1', name: 'Direito Anterior 1', side: 'right', position: { x: 42, y: 85 } },
+      { id: 'th_rd2', name: 'Direito Anterior 2', side: 'right', position: { x: 42, y: 95 } },
+      { id: 'th_rd3', name: 'Direito Anterior 3', side: 'right', position: { x: 42, y: 105 } },
+      { id: 'th_rdl', name: 'Direito Lateral', side: 'right', position: { x: 39, y: 95 } },
+      { id: 'th_le1', name: 'Esquerdo Anterior 1', side: 'left', position: { x: 58, y: 85 } },
+      { id: 'th_le2', name: 'Esquerdo Anterior 2', side: 'left', position: { x: 58, y: 95 } },
+      { id: 'th_le3', name: 'Esquerdo Anterior 3', side: 'left', position: { x: 58, y: 105 } },
+      { id: 'th_lel', name: 'Esquerdo Lateral', side: 'left', position: { x: 61, y: 95 } },
     ],
   },
   arm: {
@@ -62,10 +62,10 @@ const injectionPoints = {
     view: 'back',
     absorptionSpeed: 'média-rápida',
     points: [
-      { id: 'arm_rd1', name: 'Direito Superior', side: 'right', position: { x: 28, y: 36 } },
-      { id: 'arm_rd2', name: 'Direito Médio', side: 'right', position: { x: 28, y: 44 } },
-      { id: 'arm_le1', name: 'Esquerdo Superior', side: 'left', position: { x: 72, y: 36 } },
-      { id: 'arm_le2', name: 'Esquerdo Médio', side: 'left', position: { x: 72, y: 44 } },
+      { id: 'arm_rd1', name: 'Direito Superior', side: 'right', position: { x: 29, y: 35 } },
+      { id: 'arm_rd2', name: 'Direito Médio', side: 'right', position: { x: 29, y: 42 } },
+      { id: 'arm_le1', name: 'Esquerdo Superior', side: 'left', position: { x: 71, y: 35 } },
+      { id: 'arm_le2', name: 'Esquerdo Médio', side: 'left', position: { x: 71, y: 42 } },
     ],
   },
   buttock: {
@@ -74,10 +74,10 @@ const injectionPoints = {
     view: 'back',
     absorptionSpeed: 'lenta',
     points: [
-      { id: 'but_rd1', name: 'Direito Superior', side: 'right', position: { x: 42, y: 64 } },
-      { id: 'but_rd2', name: 'Direito Inferior', side: 'right', position: { x: 44, y: 72 } },
-      { id: 'but_le1', name: 'Esquerdo Superior', side: 'left', position: { x: 58, y: 64 } },
-      { id: 'but_le2', name: 'Esquerdo Inferior', side: 'left', position: { x: 56, y: 72 } },
+      { id: 'but_rd1', name: 'Direito Superior', side: 'right', position: { x: 43, y: 68 } },
+      { id: 'but_rd2', name: 'Direito Inferior', side: 'right', position: { x: 43, y: 74 } },
+      { id: 'but_le1', name: 'Esquerdo Superior', side: 'left', position: { x: 57, y: 68 } },
+      { id: 'but_le2', name: 'Esquerdo Inferior', side: 'left', position: { x: 57, y: 74 } },
     ],
   },
 };
@@ -176,93 +176,245 @@ function fmtDate(ts, locale='pt-BR') {
   }
 }
 
-// === Silhueta Melhorada ===
+// === Silhueta Realista e Anatômica ===
 const ImprovedSilhouette = ({ view, showZones }) => {
   return (
     <>
+      {/* Definições de gradientes e filtros */}
       <defs>
-        <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#ffd4a3" />
+          <stop offset="100%" stopColor="#ffb380" />
+        </linearGradient>
+        <linearGradient id="bodyFill" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#f8f9fa" />
-          <stop offset="50%" stopColor="#e9ecef" />
-          <stop offset="100%" stopColor="#dee2e6" />
+          <stop offset="100%" stopColor="#e9ecef" />
         </linearGradient>
-        <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffd7ba" />
-          <stop offset="100%" stopColor="#ffcaa6" />
-        </linearGradient>
-        <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="blur" />
-          <feOffset dx="0" dy="0.6" result="offset" />
-          <feComponentTransfer><feFuncA type="linear" slope="0.3" /></feComponentTransfer>
-          <feMerge><feMergeNode in="offset" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <filter id="dropShadow">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" />
+          <feOffset dx="0.3" dy="0.3" result="offsetblur" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
         </filter>
       </defs>
 
-      <g filter="url(#dropShadow)">
-        {/* Cabeça */}
-        <ellipse cx="50" cy="12" rx="7" ry="8.5" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
-        
-        {/* Pescoço */}
-        <path d="M 45 19 Q 45 22 45 24 L 55 24 Q 55 22 55 19" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
+      {view === 'front' ? (
+        // VISTA FRONTAL
+        <g filter="url(#dropShadow)">
+          {/* Cabeça */}
+          <ellipse cx="50" cy="10" rx="5.5" ry="7" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          
+          {/* Pescoço */}
+          <path d="M 47 16 L 47 20 L 53 20 L 53 16" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
 
-        {/* Corpo */}
-        <path d="
-          M 45 24
-          L 38 26 Q 35 27 33 30 L 33 38 Q 33 42 35 44 L 35 54 Q 36 58 38 62
-          L 40 70 Q 40 74 40 78 L 40 95 Q 40 98 42 100 L 42 135 L 47 135
-          L 47 100 Q 47 95 48 90 L 48 78 Q 48 74 48 70 L 48 62 Q 48 58 48 54
-          L 52 54 Q 52 58 52 62 L 52 70 Q 52 74 52 78 L 52 90 Q 53 95 53 100
-          L 53 135 L 58 135 L 58 100 Q 60 98 60 95 L 60 78 Q 60 74 60 70
-          L 62 62 Q 64 58 65 54 L 65 44 Q 67 42 67 38 L 67 30 Q 65 27 62 26
-          L 55 24 Z
-        " stroke="#2c3e50" strokeWidth="0.6" fill="url(#bodyFill)" />
+          {/* Tronco esquerdo */}
+          <path d="
+            M 47 20
+            L 38 22 Q 35 23 34 26
+            L 33 35 Q 32 40 33 45
+            L 34 55 Q 35 60 36 65
+            L 37 72 Q 37 75 38 78
+            L 41 78
+            L 41 72 L 41 65 L 41 55 L 41 45 L 41 35
+            L 47 20
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          
+          {/* Tronco direito */}
+          <path d="
+            M 53 20
+            L 62 22 Q 65 23 66 26
+            L 67 35 Q 68 40 67 45
+            L 66 55 Q 65 60 64 65
+            L 63 72 Q 63 75 62 78
+            L 59 78
+            L 59 72 L 59 65 L 59 55 L 59 45 L 59 35
+            L 53 20
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
 
-        {/* Braços */}
-        <path d="M 33 30 L 28 32 Q 26 33 25 36 L 25 48 Q 25 52 26 54 L 28 54 Q 29 52 30 48 L 32 36 Q 33 33 33 30 Z" 
-          stroke="#2c3e50" strokeWidth="0.6" fill="url(#bodyFill)" />
-        <path d="M 67 30 L 72 32 Q 74 33 75 36 L 75 48 Q 75 52 74 54 L 72 54 Q 71 52 70 48 L 68 36 Q 67 33 67 30 Z" 
-          stroke="#2c3e50" strokeWidth="0.6" fill="url(#bodyFill)" />
+          {/* Braço esquerdo */}
+          <path d="
+            M 34 26
+            L 30 28 Q 28 30 27 33
+            L 26 40 Q 26 45 27 48
+            L 28 50
+            L 30 50 Q 31 47 32 43
+            L 33 35 Q 33 30 34 26
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
 
-        {/* Referências anatômicas */}
-        {view === 'front' && (
-          <g opacity="0.6">
+          {/* Braço direito */}
+          <path d="
+            M 66 26
+            L 70 28 Q 72 30 73 33
+            L 74 40 Q 74 45 73 48
+            L 72 50
+            L 70 50 Q 69 47 68 43
+            L 67 35 Q 67 30 66 26
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+
+          {/* Perna esquerda */}
+          <path d="
+            M 41 78
+            L 40 85 Q 39 90 39 95
+            L 39 105 Q 39 110 40 115
+            L 40 125 Q 40 130 41 135
+            L 44 135 L 44 125 Q 44 120 44 115
+            L 44 105 Q 44 100 44 95
+            L 44 85 Q 44 80 44 78
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+
+          {/* Perna direita */}
+          <path d="
+            M 59 78
+            L 60 85 Q 61 90 61 95
+            L 61 105 Q 61 110 60 115
+            L 60 125 Q 60 130 59 135
+            L 56 135 L 56 125 Q 56 120 56 115
+            L 56 105 Q 56 100 56 95
+            L 56 85 Q 56 80 56 78
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+
+          {/* Referências anatômicas */}
+          <g opacity="0.5">
             {/* Umbigo */}
-            <circle cx="50" cy="54" r="2.5" fill="#6c757d" opacity="0.3" />
-            <text x="50" y="56" fontSize="2" textAnchor="middle" fill="#495057">⊕</text>
+            <circle cx="50" cy="55" r="1.5" fill="#8b7355" opacity="0.4" />
             
-            {/* Joelhos */}
-            <circle cx="45" cy="110" r="1.5" fill="none" stroke="#6c757d" strokeWidth="0.4" />
-            <circle cx="55" cy="110" r="1.5" fill="none" stroke="#6c757d" strokeWidth="0.4" />
+            {/* Linha de cintura */}
+            <line x1="37" y1="65" x2="63" y2="65" stroke="#adb5bd" strokeWidth="0.3" strokeDasharray="1,1" opacity="0.3" />
           </g>
-        )}
 
-        {/* Zonas de segurança (se habilitado) */}
-        {showZones && view === 'front' && (
-          <g opacity="0.3">
-            {/* Abdômen - zona segura */}
-            <ellipse cx="50" cy="44" rx="10" ry="8" fill="#d4edda" />
-            <ellipse cx="50" cy="62" rx="9" ry="6" fill="#d4edda" />
-            {/* Zona proibida periumbilical */}
-            <circle cx="50" cy="54" r="3.5" fill="#f8d7da" />
-            {/* Coxas - zona segura */}
-            <ellipse cx="45" cy="85" rx="4" ry="12" fill="#d4edda" />
-            <ellipse cx="55" cy="85" rx="4" ry="12" fill="#d4edda" />
-          </g>
-        )}
+          {/* Zonas de segurança */}
+          {showZones && (
+            <g opacity="0.25">
+              <ellipse cx="42" cy="42" rx="6" ry="8" fill="#d4edda" />
+              <ellipse cx="58" cy="42" rx="6" ry="8" fill="#d4edda" />
+              <ellipse cx="42" cy="62" rx="5" ry="6" fill="#d4edda" />
+              <ellipse cx="58" cy="62" rx="5" ry="6" fill="#d4edda" />
+              <circle cx="50" cy="55" r="4" fill="#f8d7da" />
+              <ellipse cx="42" cy="95" rx="4" ry="15" fill="#d4edda" />
+              <ellipse cx="58" cy="95" rx="4" ry="15" fill="#d4edda" />
+              <ellipse cx="29" cy="38" rx="3" ry="8" fill="#d4edda" />
+              <ellipse cx="71" cy="38" rx="3" ry="8" fill="#d4edda" />
+            </g>
+          )}
+        </g>
+      ) : (
+        // VISTA POSTERIOR
+        <g filter="url(#dropShadow)">
+          {/* Cabeça posterior */}
+          <ellipse cx="50" cy="10" rx="5.5" ry="7" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          
+          {/* Pescoço */}
+          <path d="M 47 16 L 47 20 L 53 20 L 53 16" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
 
-        {showZones && view === 'back' && (
-          <g opacity="0.3">
-            {/* Braços posteriores - zona ideal */}
-            <ellipse cx="28" cy="40" rx="3" ry="7" fill="#d4edda" />
-            <ellipse cx="72" cy="40" rx="3" ry="7" fill="#d4edda" />
-            {/* Glúteos - zona segura */}
-            <ellipse cx="44" cy="68" rx="5" ry="8" fill="#d4edda" />
-            <ellipse cx="56" cy="68" rx="5" ry="8" fill="#d4edda" />
-            {/* Zona central - evitar */}
-            <rect x="48" y="62" width="4" height="14" fill="#f8d7da" />
+          {/* Costas esquerda */}
+          <path d="
+            M 47 20
+            L 38 22 Q 35 23 34 26
+            L 33 35 Q 32 40 33 45
+            L 34 55 Q 35 60 36 65
+            L 37 72 Q 37 75 38 78
+            L 41 78
+            L 41 72 L 41 65 L 41 55 L 41 45 L 41 35
+            L 47 20
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          
+          {/* Costas direita */}
+          <path d="
+            M 53 20
+            L 62 22 Q 65 23 66 26
+            L 67 35 Q 68 40 67 45
+            L 66 55 Q 65 60 64 65
+            L 63 72 Q 63 75 62 78
+            L 59 78
+            L 59 72 L 59 65 L 59 55 L 59 45 L 59 35
+            L 53 20
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+
+          {/* Braço esquerdo posterior */}
+          <path d="
+            M 34 26
+            L 30 28 Q 28 30 27 33
+            L 26 40 Q 26 45 27 48
+            L 28 50
+            L 30 50 Q 31 47 32 43
+            L 33 35 Q 33 30 34 26
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+
+          {/* Braço direito posterior */}
+          <path d="
+            M 66 26
+            L 70 28 Q 72 30 73 33
+            L 74 40 Q 74 45 73 48
+            L 72 50
+            L 70 50 Q 69 47 68 43
+            L 67 35 Q 67 30 66 26
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+
+          {/* Glúteos */}
+          <ellipse cx="43" cy="72" rx="6" ry="7" stroke="#2c3e50" strokeWidth="0.3" fill="url(#bodyFill)" opacity="0.9" />
+          <ellipse cx="57" cy="72" rx="6" ry="7" stroke="#2c3e50" strokeWidth="0.3" fill="url(#bodyFill)" opacity="0.9" />
+
+          {/* Perna esquerda posterior */}
+          <path d="
+            M 41 78
+            L 40 85 Q 39 90 39 95
+            L 39 105 Q 39 110 40 115
+            L 40 125 Q 40 130 41 135
+            L 44 135 L 44 125 Q 44 120 44 115
+            L 44 105 Q 44 100 44 95
+            L 44 85 Q 44 80 44 78
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+
+          {/* Perna direita posterior */}
+          <path d="
+            M 59 78
+            L 60 85 Q 61 90 61 95
+            L 61 105 Q 61 110 60 115
+            L 60 125 Q 60 130 59 135
+            L 56 135 L 56 125 Q 56 120 56 115
+            L 56 105 Q 56 100 56 95
+            L 56 85 Q 56 80 56 78
+            Z
+          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+
+          {/* Referências anatômicas posteriores */}
+          <g opacity="0.4">
+            {/* Linha da coluna */}
+            <line x1="50" y1="20" x2="50" y2="75" stroke="#adb5bd" strokeWidth="0.3" strokeDasharray="1,1" />
+            
+            {/* Omoplatas */}
+            <ellipse cx="43" cy="30" rx="3" ry="4" fill="none" stroke="#adb5bd" strokeWidth="0.3" />
+            <ellipse cx="57" cy="30" rx="3" ry="4" fill="none" stroke="#adb5bd" strokeWidth="0.3" />
           </g>
-        )}
-      </g>
+
+          {/* Zonas de segurança posteriores */}
+          {showZones && (
+            <g opacity="0.25">
+              <ellipse cx="29" cy="38" rx="3" ry="8" fill="#d4edda" />
+              <ellipse cx="71" cy="38" rx="3" ry="8" fill="#d4edda" />
+              <ellipse cx="43" cy="72" rx="5" ry="6" fill="#d4edda" />
+              <ellipse cx="57" cy="72" rx="5" ry="6" fill="#d4edda" />
+              <rect x="48" y="65" width="4" height="15" fill="#f8d7da" />
+            </g>
+          )}
+        </g>
+      )}
     </>
   );
 };
