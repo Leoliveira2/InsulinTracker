@@ -183,12 +183,18 @@ const ImprovedSilhouette = ({ view, showZones }) => {
       {/* Definições de gradientes e filtros */}
       <defs>
         <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#ffd4a3" />
-          <stop offset="100%" stopColor="#ffb380" />
+          <stop offset="0%" stopColor="#ffd7b5" />
+          <stop offset="55%" stopColor="#f4b78f" />
+          <stop offset="100%" stopColor="#e2a27b" />
         </linearGradient>
         <linearGradient id="bodyFill" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#f8f9fa" />
-          <stop offset="100%" stopColor="#e9ecef" />
+          <stop offset="0%" stopColor="#fdf1e7" />
+          <stop offset="60%" stopColor="#f2cdb2" />
+          <stop offset="100%" stopColor="#e3b093" />
+        </linearGradient>
+        <linearGradient id="bodyHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#fff5ec" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#f4d1bb" stopOpacity="0.2" />
         </linearGradient>
         <filter id="dropShadow">
           <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" />
@@ -207,82 +213,92 @@ const ImprovedSilhouette = ({ view, showZones }) => {
         // VISTA FRONTAL
         <g filter="url(#dropShadow)">
           {/* Cabeça */}
-          <ellipse cx="50" cy="10" rx="5.5" ry="7" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          <ellipse cx="50" cy="10" rx="5.8" ry="7.4" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
           
           {/* Pescoço */}
-          <path d="M 47 16 L 47 20 L 53 20 L 53 16" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          <path d="M 46.5 16 L 46 21 L 54 21 L 53.5 16" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
           {/* Tronco esquerdo */}
           <path d="
-            M 47 20
-            L 38 22 Q 35 23 34 26
-            L 33 35 Q 32 40 33 45
-            L 34 55 Q 35 60 36 65
-            L 37 72 Q 37 75 38 78
-            L 41 78
-            L 41 72 L 41 65 L 41 55 L 41 45 L 41 35
-            L 47 20
+            M 50 20
+            L 40 22 Q 34 24 32 28
+            L 30 38 Q 29 45 30 52
+            L 32 64 Q 33 70 35 76
+            Q 36 80 38 82
+            L 42 82
+            L 42 70 L 42 58 L 42 46 L 43 34
+            L 50 20
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
           
           {/* Tronco direito */}
           <path d="
-            M 53 20
-            L 62 22 Q 65 23 66 26
-            L 67 35 Q 68 40 67 45
-            L 66 55 Q 65 60 64 65
-            L 63 72 Q 63 75 62 78
-            L 59 78
-            L 59 72 L 59 65 L 59 55 L 59 45 L 59 35
-            L 53 20
+            M 50 20
+            L 60 22 Q 66 24 68 28
+            L 70 38 Q 71 45 70 52
+            L 68 64 Q 67 70 65 76
+            Q 64 80 62 82
+            L 58 82
+            L 58 70 L 58 58 L 58 46 L 57 34
+            L 50 20
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
 
           {/* Braço esquerdo */}
           <path d="
-            M 34 26
-            L 30 28 Q 28 30 27 33
-            L 26 40 Q 26 45 27 48
-            L 28 50
-            L 30 50 Q 31 47 32 43
-            L 33 35 Q 33 30 34 26
+            M 32 28
+            L 27 32 Q 24 36 23 42
+            L 23 50 Q 23 56 25 60
+            L 28 60
+            L 30 54 Q 31 49 31 43
+            L 31 36 Q 31 31 32 28
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
           {/* Braço direito */}
           <path d="
-            M 66 26
-            L 70 28 Q 72 30 73 33
-            L 74 40 Q 74 45 73 48
-            L 72 50
-            L 70 50 Q 69 47 68 43
-            L 67 35 Q 67 30 66 26
+            M 68 28
+            L 73 32 Q 76 36 77 42
+            L 77 50 Q 77 56 75 60
+            L 72 60
+            L 70 54 Q 69 49 69 43
+            L 69 36 Q 69 31 68 28
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
           {/* Perna esquerda */}
           <path d="
-            M 41 78
-            L 40 85 Q 39 90 39 95
-            L 39 105 Q 39 110 40 115
-            L 40 125 Q 40 130 41 135
-            L 44 135 L 44 125 Q 44 120 44 115
-            L 44 105 Q 44 100 44 95
-            L 44 85 Q 44 80 44 78
+            M 42 82
+            L 41 90 Q 40 98 40 108
+            L 40 120 Q 40 128 41 134
+            Q 42 138 44 140
+            L 46 140
+            L 46 130 L 46 118 L 46 104 L 46 92
+            Q 46 86 46 82
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
 
           {/* Perna direita */}
           <path d="
-            M 59 78
-            L 60 85 Q 61 90 61 95
-            L 61 105 Q 61 110 60 115
-            L 60 125 Q 60 130 59 135
-            L 56 135 L 56 125 Q 56 120 56 115
-            L 56 105 Q 56 100 56 95
-            L 56 85 Q 56 80 56 78
+            M 58 82
+            L 59 90 Q 60 98 60 108
+            L 60 120 Q 60 128 59 134
+            Q 58 138 56 140
+            L 54 140
+            L 54 130 L 54 118 L 54 104 L 54 92
+            Q 54 86 54 82
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
+          
+          <path d="
+            M 50 22
+            L 46 34 Q 45 40 46 52
+            L 47 70 Q 48 78 50 82
+            Q 52 78 53 70
+            L 54 52 Q 55 40 54 34
+            L 50 22
+            Z
+          " fill="url(#bodyHighlight)" opacity="0.45" />
 
           {/* Referências anatômicas */}
           <g opacity="0.5">
@@ -312,86 +328,96 @@ const ImprovedSilhouette = ({ view, showZones }) => {
         // VISTA POSTERIOR
         <g filter="url(#dropShadow)">
           {/* Cabeça posterior */}
-          <ellipse cx="50" cy="10" rx="5.5" ry="7" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          <ellipse cx="50" cy="10" rx="5.8" ry="7.4" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
           
           {/* Pescoço */}
-          <path d="M 47 16 L 47 20 L 53 20 L 53 16" stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          <path d="M 46.5 16 L 46 21 L 54 21 L 53.5 16" stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
           {/* Costas esquerda */}
           <path d="
-            M 47 20
-            L 38 22 Q 35 23 34 26
-            L 33 35 Q 32 40 33 45
-            L 34 55 Q 35 60 36 65
-            L 37 72 Q 37 75 38 78
-            L 41 78
-            L 41 72 L 41 65 L 41 55 L 41 45 L 41 35
-            L 47 20
+            M 50 20
+            L 40 22 Q 34 24 32 28
+            L 30 38 Q 29 45 30 52
+            L 32 64 Q 33 70 35 76
+            Q 36 80 38 82
+            L 42 82
+            L 42 70 L 42 58 L 42 46 L 43 34
+            L 50 20
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
           
           {/* Costas direita */}
           <path d="
-            M 53 20
-            L 62 22 Q 65 23 66 26
-            L 67 35 Q 68 40 67 45
-            L 66 55 Q 65 60 64 65
-            L 63 72 Q 63 75 62 78
-            L 59 78
-            L 59 72 L 59 65 L 59 55 L 59 45 L 59 35
-            L 53 20
+            M 50 20
+            L 60 22 Q 66 24 68 28
+            L 70 38 Q 71 45 70 52
+            L 68 64 Q 67 70 65 76
+            Q 64 80 62 82
+            L 58 82
+            L 58 70 L 58 58 L 58 46 L 57 34
+            L 50 20
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
 
           {/* Braço esquerdo posterior */}
           <path d="
-            M 34 26
-            L 30 28 Q 28 30 27 33
-            L 26 40 Q 26 45 27 48
-            L 28 50
-            L 30 50 Q 31 47 32 43
-            L 33 35 Q 33 30 34 26
+            M 32 28
+            L 27 32 Q 24 36 23 42
+            L 23 50 Q 23 56 25 60
+            L 28 60
+            L 30 54 Q 31 49 31 43
+            L 31 36 Q 31 31 32 28
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
           {/* Braço direito posterior */}
           <path d="
-            M 66 26
-            L 70 28 Q 72 30 73 33
-            L 74 40 Q 74 45 73 48
-            L 72 50
-            L 70 50 Q 69 47 68 43
-            L 67 35 Q 67 30 66 26
+            M 68 28
+            L 73 32 Q 76 36 77 42
+            L 77 50 Q 77 56 75 60
+            L 72 60
+            L 70 54 Q 69 49 69 43
+            L 69 36 Q 69 31 68 28
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#skinTone)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#skinTone)" />
 
           {/* Glúteos */}
-          <ellipse cx="43" cy="72" rx="6" ry="7" stroke="#2c3e50" strokeWidth="0.3" fill="url(#bodyFill)" opacity="0.9" />
-          <ellipse cx="57" cy="72" rx="6" ry="7" stroke="#2c3e50" strokeWidth="0.3" fill="url(#bodyFill)" opacity="0.9" />
+          <ellipse cx="43" cy="72" rx="6.5" ry="7.5" stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" opacity="0.9" />
+          <ellipse cx="57" cy="72" rx="6.5" ry="7.5" stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" opacity="0.9" />
 
           {/* Perna esquerda posterior */}
           <path d="
-            M 41 78
-            L 40 85 Q 39 90 39 95
-            L 39 105 Q 39 110 40 115
-            L 40 125 Q 40 130 41 135
-            L 44 135 L 44 125 Q 44 120 44 115
-            L 44 105 Q 44 100 44 95
-            L 44 85 Q 44 80 44 78
+            M 42 82
+            L 41 90 Q 40 98 40 108
+            L 40 120 Q 40 128 41 134
+            Q 42 138 44 140
+            L 46 140
+            L 46 130 L 46 118 L 46 104 L 46 92
+            Q 46 86 46 82
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
 
           {/* Perna direita posterior */}
           <path d="
-            M 59 78
-            L 60 85 Q 61 90 61 95
-            L 61 105 Q 61 110 60 115
-            L 60 125 Q 60 130 59 135
-            L 56 135 L 56 125 Q 56 120 56 115
-            L 56 105 Q 56 100 56 95
-            L 56 85 Q 56 80 56 78
+            M 58 82
+            L 59 90 Q 60 98 60 108
+            L 60 120 Q 60 128 59 134
+            Q 58 138 56 140
+            L 54 140
+            L 54 130 L 54 118 L 54 104 L 54 92
+            Q 54 86 54 82
             Z
-          " stroke="#2c3e50" strokeWidth="0.4" fill="url(#bodyFill)" />
+          " stroke="#2c3e50" strokeWidth="0.5" fill="url(#bodyFill)" />
+          
+          <path d="
+            M 50 22
+            L 46 34 Q 45 40 46 52
+            L 47 70 Q 48 78 50 82
+            Q 52 78 53 70
+            L 54 52 Q 55 40 54 34
+            L 50 22
+            Z
+          " fill="url(#bodyHighlight)" opacity="0.35" />
 
           {/* Referências anatômicas posteriores */}
           <g opacity="0.4">
